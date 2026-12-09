@@ -1,4 +1,4 @@
-# owl-merda (work in progress)
+# owl-else-patches (work in progress)
 
 OWL patches from [MERDA](https://github.com/porres/pd-else/tree/master/Abstractions/Merda) (Modular EuroRacks
 Dancing Along), the modular-synth modules of Alexandre Torres Porres's [ELSE](https://github.com/porres/pd-else)
