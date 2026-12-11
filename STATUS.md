@@ -2,8 +2,10 @@
 
 ## The patches that build
 
-pdlang c5088edb0 and pdlang-else 2155e7d (11 Dec 2026), OwlProgram `feature/pdlang`, pdlang mode. All seven build for
-OWL3 and natively.
+pdlang e964c2f52 and pdlang-else aa44783 (11 Dec 2026), OwlProgram `feature/pdlang`, pdlang mode. All seven build for
+OWL3 and natively, and all but MerdaGendyn for OWL1 (it overflows the OWL1 patch RAM by 4.7 KB). The device runs below
+were of pdlang c5088edb0's builds; e964c2f52 renders the same natively, bit for bit, and carries the externals runtime in
+the patch object.
 
 | Patch | Core | Knobs | Binary (OWL3) | Native | Genius CPU |
 |---|---|---|---|---|---|
