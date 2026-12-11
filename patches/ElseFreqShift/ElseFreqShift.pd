@@ -1,0 +1,13 @@
+#N canvas 0 0 700 400 12;
+#X obj 20 20 adc~ 1 2;
+#X obj 20 200 freq.shift~;
+#X obj 200 200 freq.shift~;
+#X obj 20 300 dac~ 1 2;
+#X obj 380 20 r Shift @owl A -500 500 50;
+#X text 380 250 Frequency shifter (ELSE freq.shift~). A Shift -500 to 500 Hz;
+#X connect 0 0 1 0;
+#X connect 0 1 2 0;
+#X connect 4 0 1 1;
+#X connect 4 0 2 1;
+#X connect 1 0 3 0;
+#X connect 2 0 3 1;

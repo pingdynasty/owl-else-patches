@@ -1,7 +1,34 @@
 # Status
 
-Nothing builds yet: every module's DSP core needs ELSE C classes, which need pdlang-else (README). The C classes
-below are the ones in each module's signal path; every module also uses ELSE's MIDI-learn and GUI objects
+## The patches that build
+
+pdlang c5088edb0 and pdlang-else 2155e7d (11 Dec 2026), OwlProgram `feature/pdlang`, pdlang mode. All seven build for
+OWL3 and natively.
+
+| Patch | Core | Knobs | Binary (OWL3) | Native | Genius CPU |
+|---|---|---|---|---|---|
+| MerdaDrive | `drive~` (MERDA `drive.m~`) | A Drive, B Level | 42 KB | passes the signal | 5% |
+| ElseFreqShift | `freq.shift~` | A Shift -500..500 Hz | 40 KB | passes the signal | 60% |
+| MerdaDelay | `filterdelay~` (`delay.m~`), mono in | A Time 10..2000 ms, B Feedback -2..2, C Cutoff, D Mix, E Resonance | 54 KB | echoes after a burst | 26% |
+| ElseGigaRev | `giga.rev~`, mono in, stereo out | A Size 1..300 m, B Decay 0.2..20 s, C Damping, D Mix | 58 KB | tail after a burst | 83% |
+| MerdaGendyn | `gendyn~` (`gendyn.m~`), MIDI voice | A Bandwidth, B Frequency step, C Amplitude step | 70 KB | silent: the native run sends no notes | 9% |
+| MerdaVCF | `moog~` (`vcf.m~`), stereo | A Cutoff, B Resonance, C Drive | 58 KB | filters | not loaded |
+| MerdaVoice | `bl.saw~` into `moog~`, MIDI voice | A Cutoff, B Resonance, C Attack, D Release | 66 KB | silent: no notes | not loaded |
+
+- **The device run.** Genius, firmware v22.6.0, 11 Dec 2026: each patch loaded, ran and left the device answering.
+  The patches' audio is not verified on the device: the Genius's USB audio recorded only zeros, from these patches and
+  from a known-good synth.
+- **The heaps.** `filterdelay~` (4 MB) and `giga.rev~` (906 KB) build since pdlang gave each external's heap a block of
+  its own, which the host places in SDRAM.
+- **`moog~` is expensive.** It integrates its ladder with a 4th-order Runge-Kutta solver in double precision for every
+  sample. Natively, MerdaVCF costs about 17 times the Margot Chorus, which runs at 13% on the Genius: well over 100%, so
+  MerdaVCF and MerdaVoice are not loaded. An earlier MerdaVCF load reported 932% and stopped the Genius answering.
+- **Native estimates run low.** The Genius CPU was 2 to 3 times the estimate from native timings for `freq.shift~` and
+  `giga.rev~`, whose double-precision maths costs more on the M7.
+
+## The MERDA modules
+
+The C classes below are the ones in each module's signal path; every module also uses ELSE's MIDI-learn and GUI objects
 (`midi.learn`, `ctl.in`, `knob`, `button`, `canvas.*`, `receiver` / `sender`, `savestate`), which the OWL versions
 drop. `tools/deps.py` lists them all.
 
@@ -49,8 +76,8 @@ row says otherwise.
 
 ## Next steps
 
-1. pdlang-else: descriptors and the library for the classes above (`moog~`, `filterdelay~`, `plaits~`, `pluck~`,
-   `drive~` first). About half of ELSE's signal classes are `CLASS_MULTICHANNEL`; the OWL versions use them mono.
-2. Write the OWL patches, generated from a mapping file as in owl-rjlib, starting with MerdaVCF, MerdaDelay and
-   MerdaPlaits.
-3. Build for OWL1 and OWL3 and measure on the devices; `plaits~` is the largest core and likely OWL3 only.
+1. ELSE's abstractions in pdlang (`chorus~`, `flanger~`, `phaser~`, `plate.rev~`, `crush~`, `rm~`, `superosc~`): the
+   errors are the static loadbang schedule (`clip`, `unpack`), C externals' flag arguments (`rescale~ -in`,
+   `quantizer~ -mode`, `giga.rev~ -maxsize`) and messages into `float2sig~`.
+2. A cheaper ladder filter for MerdaVCF and MerdaVoice, or `moog~` in single precision.
+3. Verify the audio on the Genius once its USB capture works, and measure on OWL1 (Modular).
