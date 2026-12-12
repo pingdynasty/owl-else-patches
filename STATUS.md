@@ -16,11 +16,18 @@ later pdlang renders the same natively, bit for bit (the five audio-input patche
 | MerdaGendyn | `gendyn~` (`gendyn.m~`), MIDI voice | A Bandwidth, B Frequency step, C Amplitude step | 70 KB | silent: the native run sends no notes | 9% |
 | MerdaVCF | `moog~` (`vcf.m~`), stereo | A Cutoff, B Resonance, C Drive | 58 KB | filters | not loaded |
 | MerdaVoice | `bl.saw~` into `moog~`, MIDI voice | A Cutoff, B Resonance, C Attack, D Release | 66 KB | silent: no notes | not loaded |
-| MerdaPluck | four `pluck~` strings (`pluck.m~`), MIDI notes | A Decay 100..10000 ms, B Cutoff 500..15000 Hz | 64 KB | a metro-driven copy plays its four notes at their pitches (harmonics within 0.5%) | not loaded |
+| MerdaPluck1 | one `pluck~` string (`pluck.m~`), MIDI notes | A Decay 100..10000 ms, B Cutoff 500..15000 Hz | 62 KB | as MerdaPluck4 | 33% (one note) |
+| MerdaPluck2 | two `pluck~` strings | as MerdaPluck1 | 63 KB | as MerdaPluck4 | 64% (two notes) |
+| MerdaPluck3 | three `pluck~` strings | as MerdaPluck1 | 63 KB | as MerdaPluck4 | 96% (three notes), 5% idle |
+| MerdaPluck4 | four `pluck~` strings | as MerdaPluck1 | 64 KB | a metro-driven copy plays its four notes at their pitches (harmonics within 0.5%) | not loaded: about 127% |
 
 - **The device run.** Genius, firmware v22.6.0, 11 Dec 2026: each patch loaded, ran and left the device answering.
   The patches' audio is not verified on the device: the Genius's USB audio recorded only zeros, from these patches and
   from a known-good synth.
+- **MerdaPluck on the Genius.** Firmware v22.6.0, 12 Dec 2026, pdlang 7d8bd7317's builds: each sounding string costs
+  about 31% of the Genius's CPU and an idle one almost nothing, so MerdaPluck3 is the most an OWL3 plays (96% with
+  three strings ringing) and MerdaPluck4 is for a faster `pluck~` (it computes in double precision). `tools/pluck.py`
+  writes the four versions. The audio was not recorded (the Genius's USB audio records zeros).
 - **The Lich run.** 12 Dec 2026, the device on USB as OWL-LICH (firmware "Lich v22.5.0"): a one-string MerdaPluck
   (OWL3 build) was rejected twice with `Error 0x60 Invalid checksum`, at the usual and at a slower upload pace, so
   nothing ran. Earlier uploads to this Lich failed the same way; which platform it runs (Lich OWL2 or Lich3 OWL3: both
