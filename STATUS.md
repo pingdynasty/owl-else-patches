@@ -28,10 +28,11 @@ later pdlang renders the same natively, bit for bit (the five audio-input patche
   about 31% of the Genius's CPU and an idle one almost nothing, so MerdaPluck3 is the most an OWL3 plays (96% with
   three strings ringing) and MerdaPluck4 is for a faster `pluck~` (it computes in double precision). `tools/pluck.py`
   writes the four versions. The audio was not recorded (the Genius's USB audio records zeros).
-- **The Lich run.** 12 Dec 2026, the device on USB as OWL-LICH (firmware "Lich v22.5.0"): a one-string MerdaPluck
-  (OWL3 build) was rejected twice with `Error 0x60 Invalid checksum`, at the usual and at a slower upload pace, so
-  nothing ran. Earlier uploads to this Lich failed the same way; which platform it runs (Lich OWL2 or Lich3 OWL3: both
-  report "Lich") is still open.
+- **The Lich3 run.** 12 Dec 2026, firmware "Lich v22.5.0": MerdaPluck1 loads and plays (heard), at 65% with its
+  string ringing, twice the Genius's 33% for the same build, so MerdaPluck1 is the only version for a Lich3. Uploads
+  of 11 KB and more were rejected several times (`Invalid checksum`, `Invalid SysEx checksum`, the device left in its
+  error state until a power cycle), and of a note sent on each of the 16 channels only three reached the patch: the
+  Lich3's USB MIDI input loses messages, which the Genius, with the same uploads, does not.
 - **The heaps.** `filterdelay~` (4 MB), `giga.rev~` (906 KB) and `pluck~` (768 KB a string, 3 MB for MerdaPluck) build since pdlang gave each external's heap a block of
   its own, which the host places in SDRAM.
 - **`moog~` is expensive.** It integrates its ladder with a 4th-order Runge-Kutta solver in double precision for every
