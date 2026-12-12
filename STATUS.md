@@ -21,6 +21,10 @@ later pdlang renders the same natively, bit for bit (the five audio-input patche
 - **The device run.** Genius, firmware v22.6.0, 11 Dec 2026: each patch loaded, ran and left the device answering.
   The patches' audio is not verified on the device: the Genius's USB audio recorded only zeros, from these patches and
   from a known-good synth.
+- **The Lich run.** 12 Dec 2026, the device on USB as OWL-LICH (firmware "Lich v22.5.0"): a one-string MerdaPluck
+  (OWL3 build) was rejected twice with `Error 0x60 Invalid checksum`, at the usual and at a slower upload pace, so
+  nothing ran. Earlier uploads to this Lich failed the same way; which platform it runs (Lich OWL2 or Lich3 OWL3: both
+  report "Lich") is still open.
 - **The heaps.** `filterdelay~` (4 MB), `giga.rev~` (906 KB) and `pluck~` (768 KB a string, 3 MB for MerdaPluck) build since pdlang gave each external's heap a block of
   its own, which the host places in SDRAM.
 - **`moog~` is expensive.** It integrates its ladder with a 4th-order Runge-Kutta solver in double precision for every
