@@ -57,6 +57,29 @@ patch reads 113,591% in both, with the device answering, and is not loaded again
 - **Audio.** Not verified on the device: the Genius's USB audio recorded only zeros, from these patches and from a
   known-good tone.
 
+## The Alchemist (OWL2)
+
+13 Dec 2026, firmware "Alchemist v22.6.1" (STM32F427, Cortex-M4, no double-precision FPU), pdlang 8a107d34, the M4
+library: double from pdlang-else `pdlang-loop`, float from PR 1. The firmware's CPU reading is unreliable here: most
+readings say about 5% whatever the load, and an overloaded patch reads about 5% too. The overrun count decides whether
+a patch fits; the figure is the highest reading.
+
+| Patch | PR 1 (float / mixed) | Double |
+|---|---|---|
+| MerdaDrive | 39% | 38% |
+| ElseFreqShift | 52% | overruns |
+| MerdaGendyn, one note | 69% | overruns while playing |
+| MerdaPluck1, one note | 56% | overruns while playing |
+| MerdaPluck2, two notes | overruns | not loaded |
+| MerdaVoice, one note | overruns | not loaded |
+| MerdaVCF | overruns | not loaded |
+| ElseGigaRev | overruns | not loaded |
+| MerdaDelay | overruns | not loaded |
+
+- **Single precision makes three more patches fit an OWL2:** each double operation is a software call on the M4.
+- The device answered after every load, overloaded or not. Its USB audio records (Gendyn, Voice); a capture stalls
+  while a patch overruns.
+
 ## The Lich3
 
 12 Dec 2026, firmware "Lich v22.5.0", the M4 library: MerdaPluck1 loads and plays (heard), at 65% with its string
@@ -127,5 +150,5 @@ row says otherwise.
 1. ELSE's abstractions in pdlang (`chorus~`, `flanger~`, `phaser~`, `plate.rev~`, `crush~`, `rm~`, `superosc~`): the
    errors are the static loadbang schedule (`clip`, `unpack`), C externals' flag arguments (`rescale~ -in`,
    `quantizer~ -mode`, `giga.rev~ -maxsize`) and messages into `float2sig~`.
-2. pdlang-else PR 1 (single and mixed precision) merged, and the M4 library measured on an OWL1 or OWL2.
+2. pdlang-else PR 1 (single and mixed precision) merged, and the M4 library measured on an OWL1 (OWL2: the Alchemist, above).
 3. Verify the audio on the Genius once its USB capture works.
